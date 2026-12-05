@@ -43,7 +43,7 @@ Only the shared Mac needs screen access for viewing and Accessibility for input.
 
 ### Codex SDK
 
-An embedded Codex runner can expose a different tool list from the desktop app. When the SDK manages its own configuration, supply the local MCP executable to the SDK constructor. This discovery example exposes one tool to the model.
+The Codex plugin starts with session and everyday desktop tools. On clients that refresh their MCP tool list, use `choose_tools` to show browser, clipboard, inspection or advanced tools on the same connection. Some Codex versions cache that list. For a runner that needs a specific advanced set, register the supplied executable directly using the configuration below and list the tools it needs. When the SDK manages its own configuration, supply the local MCP executable to the SDK constructor. This discovery example exposes one tool to the model.
 
 ```ts
 import { Codex } from "@openai/codex-sdk";

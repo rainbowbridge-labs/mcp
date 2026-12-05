@@ -4,7 +4,7 @@
     "rainbow-bridge": {
       "type": "stdio",
       "command": "./scripts/rainbow-bridge-mcp",
-      "args": []
+      "args": ["--desktop-tools"]
     }
   }
 }
