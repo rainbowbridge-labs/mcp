@@ -1,0 +1,16 @@
+name: Installation or compatibility problem
+description: Report an issue with the plugin, a Host, or a supported client.
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: Plugin, Host, client and operating system versions
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What did you try, and what happened?
+      description: Omit sharing codes, tokens, device identifiers and screen contents.
+    validations:
+      required: true
