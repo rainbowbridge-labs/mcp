@@ -33,10 +33,33 @@ Run these commands in the Claude Code session that will operate the Mac. Then st
 
 ## IDEs, SDKs and custom agents
 
-Choose the integration on the computer that actually runs the agent. In a local Codex IDE or SDK that launches Codex, use that runner's Codex plugin installation. An SSH workspace, container or cloud worker can have its own configuration.
+Choose the integration on the computer that actually runs the agent. A local Codex IDE uses its runner’s Codex plugin installation. An SSH workspace, container or cloud worker can have its own configuration.
 
 - A local MCP client on Apple silicon can launch the plugin's `scripts/rainbow-bridge-mcp` over stdio. With the Rainbowbridge desktop app installed, **Connect an agent** can register the server for Claude Desktop or Cursor, or copy a JSON entry for clients that read `mcpServers`.
 - A local HTTP client can run the same executable with `--http 127.0.0.1:8765`. Connect to `http://127.0.0.1:8765/mcp` using the bearer token in the private file named at startup.
 - For a web client, mobile front end, remote worker or service using Streamable HTTP, configure your operator's HTTPS endpoint ending in `/mcp` and authorize the connection. Give each user a separate OAuth connection. Disconnecting permanently means revoking that connection. The operator supplies this endpoint separately from the Git marketplace address.
 
 Only the shared Mac needs screen access for viewing and Accessibility for input. In every client, request a session with the sharing code and purpose, wait for the owner's decision, perform the task, and close the session. The owner can pause or stop work on the shared Mac.
+
+### Codex SDK
+
+An embedded Codex runner can expose a different tool list from the desktop app. When the SDK manages its own configuration, supply the local MCP executable to the SDK constructor. This discovery example exposes one tool to the model.
+
+```ts
+import { Codex } from "@openai/codex-sdk";
+
+const command = process.env.RAINBOWBRIDGE_MCP_COMMAND;
+if (!command) throw new Error("Set RAINBOWBRIDGE_MCP_COMMAND to the installed MCP launcher");
+
+const codex = new Codex({
+  config: {
+    mcp_servers: {
+      rainbowbridge_sdk: { command, required: true, enabled_tools: ["list_computers"] },
+    },
+  },
+});
+```
+
+Set the variable to the absolute path to the installed plugin’s `scripts/rainbow-bridge-mcp` or the desktop app’s `Contents/MacOS/rainbow-bridge-mcp` on that runner. For an operating session, include `request_session`, the tools the task needs, and `close_session`. Tool selection leaves approval with the owner of the shared Mac.
+
+VS Code's built-in MCP settings use a `servers` object. Its CLI accepts a single server definition with `code --add-mcp`. Give it the name, stdio command and arguments on the machine running the extension host.
