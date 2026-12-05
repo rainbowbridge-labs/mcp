@@ -1,7 +1,6 @@
 """Validate the committed marketplace against its release inventory without executing it."""
 import hashlib
 import json
-from pathlib import Path
 import re
 import subprocess
 import sys
@@ -43,6 +42,9 @@ def check(base):
     files = payload("HEAD")
     if record["version"] != version or not re.fullmatch("[a-f0-9]{64}", record["archive_sha256"]):
         raise ValueError("Release record and manifest disagree")
+    # Adding a distribution path requires an explicit packaging policy change.
+    if set(files) != set(payload("5be41ad40b3ad4ed8bcd19331a3c2aa956e93060")):
+        raise ValueError("Unexpected distribution paths")
     if files != record["files"]:
         raise ValueError("Marketplace files or executable modes differ from the release record")
     for manifest in [".agents/plugins/marketplace.json", ".claude-plugin/marketplace.json"]:
