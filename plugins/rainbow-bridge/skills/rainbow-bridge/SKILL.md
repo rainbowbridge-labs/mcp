@@ -23,7 +23,7 @@ Where you work through a shell and these tools are not connected, the same ones 
 
 ## Help on another computer
 
-When the user wants you to work on someone else's computer, its owner opens Rainbowbridge there and reads out a six-digit code. If that person has not got Rainbowbridge yet, give the user this address to send them: https://userainbowbridge.com/share. It tells them how to get it, share their Mac, and read out the code.
+When the user wants you to work on someone else's computer, its owner opens Rainbowbridge there and reads out a six-digit code. If that person has not got Rainbowbridge yet, give the user this address to send them: https://github.com/rainbowbridge-labs/mcp#share-this-mac. This public guide shows Host availability and how to share an installed Mac.
 
 1. Call `request_session` with that `code` and a `purpose` in a few plain words, for example `{"code": "482 915", "purpose": "Set up the printer"}`. The other owner is asked, and sees your name, which computer you come from, and the purpose.
 2. Once it returns the session, every tool operates that computer until you call `request_session` for another. Tell the user where you are working.

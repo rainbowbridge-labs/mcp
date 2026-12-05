@@ -9,6 +9,12 @@ Use an MCP client on an Apple silicon Mac to operate another Mac with its owner'
 3. Open **Browse directory**, select the **Rainbowbridge** marketplace, and install **Rainbowbridge**. If you already installed a local alpha, disable the old copy and select this Git source.
 4. Start a new **local** Codex chat on the MacBook. Ask the Rainbowbridge plugin to call `list_computers`. A new installation can reach a Mac that is not yet listed by using its sharing code.
 
+## Share this Mac
+
+The Mac you want to operate needs the Rainbowbridge Host. The alpha currently runs on Macs with the test app already installed. The signed public Host installer is pending. You can install the MacBook plugin now from this marketplace.
+
+On a Mac with the Host installed, open Rainbowbridge, choose **Share this Mac** and follow the permission guide. Enable Screen Recording to share what is on screen and Accessibility for input. Give the six-digit code to the person helping you. Review their name, requested mode and purpose when the separate access request appears. You can pause or stop the session on this Mac.
+
 ## Try a task on the Mac mini
 
 Open Rainbowbridge on the Mac mini, enable Accessibility and Screen Recording when requested, and choose **Share this Mac**. In the MacBook chat, give the plugin the six-digit code and ask it to calculate 17 × 23 in Calculator on that Mac, read the displayed result, then close the session. In the Mac mini's approval window, check the requester and purpose and choose **Allow**. The owner can stop the session at any time.
@@ -43,7 +49,7 @@ Only the shared Mac needs screen access for viewing and Accessibility for input.
 
 ### Codex SDK
 
-The Codex plugin starts with session and everyday desktop tools. On clients that refresh their MCP tool list, use `choose_tools` to show browser, clipboard, inspection or advanced tools on the same connection. Some Codex versions cache that list. For a runner that needs a specific advanced set, register the supplied executable directly using the configuration below and list the tools it needs. When the SDK manages its own configuration, supply the local MCP executable to the SDK constructor. This discovery example exposes one tool to the model.
+The Codex plugin selects the desktop profile at launch. A direct stdio registration can use `--tool-profile browser`, `clipboard`, `inspect`, `other`, `desktop` or `all`. Each profile includes the session tools. Start a new runner to select another profile. When the SDK manages its own configuration, supply the local MCP executable to the SDK constructor. This discovery example exposes one tool to the model.
 
 ```ts
 import { Codex } from "@openai/codex-sdk";

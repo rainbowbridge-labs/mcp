@@ -171,6 +171,8 @@ io-surface 0.16.1 | MIT OR Apache-2.0 | https://github.com/servo/core-foundation
 ipnet 2.12.2 | MIT OR Apache-2.0 | https://github.com/krisprice/ipnet | Kris Price <kris@krisprice.nz>
 itertools 0.14.0 | MIT OR Apache-2.0 | https://github.com/rust-itertools/itertools | bluss
 itoa 1.0.19 | MIT OR Apache-2.0 | https://github.com/dtolnay/itoa | David Tolnay <dtolnay@gmail.com>
+jiff-core 1.1.0 | Unlicense OR MIT | https://github.com/BurntSushi/jiff | Andrew Gallant <jamslam@gmail.com>
+jiff 1.1.0 | Unlicense OR MIT | https://github.com/BurntSushi/jiff | Andrew Gallant <jamslam@gmail.com>
 jsonschema-regex 0.46.10 | MIT | https://github.com/Stranger6667/jsonschema | Dmitry Dygalo <dmitry@dygalo.dev>
 jsonschema 0.46.10 | MIT | https://github.com/Stranger6667/jsonschema | Dmitry Dygalo <dmitry@dygalo.dev>
 lazy_static 1.5.1 | MIT OR Apache-2.0 | https://github.com/rust-lang-nursery/lazy-static.rs | Marvin Löbel <loebel.marvin@gmail.com>
@@ -283,7 +285,7 @@ regex 1.13.2 | MIT OR Apache-2.0 | https://github.com/rust-lang/regex | The Rust
 regorus 0.10.1 | MIT AND Apache-2.0 AND BSD-3-Clause | https://github.com/microsoft/regorus
 rgb 0.8.53 | MIT | https://github.com/kornelski/rust-rgb | Kornel Lesiński <kornel@geekhood.net>, James Forster <james.forsterer@gmail.com>
 ring 0.17.14 | Apache-2.0 AND ISC | https://github.com/briansmith/ring
-rmcp 3.11.0 | Apache-2.0 | https://github.com/modelcontextprotocol/rust-sdk/
+rmcp 3.12.1 | Apache-2.0 | https://github.com/modelcontextprotocol/rust-sdk/
 rquickjs-core 0.14.0 | MIT | https://github.com/DelSkayn/rquickjs.git | Mees Delzenne <mees.delzenne@gmail.com>, K. <kayo@illumium.org>
 rquickjs-sys 0.14.0 | MIT | https://github.com/DelSkayn/rquickjs.git | Mees Delzenne <mees.delzenne@gmail.com>
 rquickjs 0.14.0 | MIT | https://github.com/DelSkayn/rquickjs.git | Mees Delzenne <mees.delzenne@gmail.com>, K. <kayo@illumium.org>
@@ -1153,7 +1155,7 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 
-aho-corasick 1.1.5, byteorder 1.5.0, byteorder-lite 0.1.0, globset 0.4.21, memchr 2.8.3
+aho-corasick 1.1.5, byteorder 1.5.0, byteorder-lite 0.1.0, globset 0.4.21, jiff 1.1.0, jiff-core 1.1.0, memchr 2.8.3
 
 The MIT License (MIT)
 
@@ -1177,7 +1179,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-aho-corasick 1.1.5, byteorder 1.5.0, globset 0.4.21, memchr 2.8.3
+aho-corasick 1.1.5, byteorder 1.5.0, globset 0.4.21, jiff 1.1.0, jiff-core 1.1.0, memchr 2.8.3
 
 This project is dual-licensed under the Unlicense and MIT licenses.
 
@@ -11054,7 +11056,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION
 OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN
 CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
-rmcp 3.11.0
+rmcp 3.12.1
 
 The MCP project is undergoing a licensing transition from the MIT License to the Apache License, Version 2.0 ("Apache-2.0"). All new code and specification contributions to the project are licensed under Apache-2.0. Documentation contributions (excluding specifications) are licensed under CC-BY-4.0.
 

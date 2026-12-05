@@ -2,7 +2,7 @@
 
 Every tool but the first three needs a session the owner allowed. The tools for observing and acting are the Computer Use driver's own, all of them: the lists below name the ones used most, of the driver Rainbowbridge carries today, and each tool's own description is the authority on its arguments. What a call may do follows from what the owner chose for the session: a call that needs more, such as their pointer, a file written on their Mac, their clipboard, their browser, or a script, is refused until they allow it. Window tools take the `pid` and `window_id` from `list_windows`. Action tools take an optional `delivery_mode`, `background` unless said otherwise.
 
-In Codex, the plugin starts with session and desktop tools. If you need browser or clipboard tools, call `choose_tools` with the corresponding `group`. Choose `inspect` for screen inspection and diagnostics, `other` for advanced actions or `all` for a client that can display the full catalog. The same session and permissions apply. If the client keeps its old list after a change, report that limitation. A direct stdio registration with the desired tools can be used in another session.
+Codex starts with the desktop profile. Session controls are present in every profile. For a different set of tools, use a direct stdio registration with `--tool-profile browser`, `clipboard`, `inspect`, `other` or `all` and start a new runner. Close the current session before changing runners.
 
 ## The computer and the session
 
