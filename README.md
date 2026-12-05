@@ -1,6 +1,6 @@
-# Rainbowbridge for Codex
+# Rainbowbridge
 
-Use Codex on an Apple silicon Mac to operate another Mac with its owner's permission. The plugin includes the MCP server and its transport library. The Mac you want to operate runs the Rainbowbridge app.
+Use an MCP client on an Apple silicon Mac to operate another Mac with its owner's permission. The plugin includes the MCP server and its transport library. The Mac you want to operate runs the Rainbowbridge app.
 
 ## Install on the Mac running Codex
 
@@ -21,3 +21,22 @@ codex plugin add rainbow-bridge@rainbow-bridge
 ```
 
 Start a new Codex session to use the installed tools.
+
+## Claude Code
+
+Run these commands in the Claude Code session that will operate the Mac. Then start a new session and give it the sharing code and the task.
+
+```text
+/plugin marketplace add rainbowbridge-labs/mcp
+/plugin install rainbow-bridge@rainbow-bridge
+```
+
+## IDEs, SDKs and custom agents
+
+Choose the integration on the computer that actually runs the agent. In a local Codex IDE or SDK that launches Codex, use that runner's Codex plugin installation. An SSH workspace, container or cloud worker can have its own configuration.
+
+- A local MCP client on Apple silicon can launch the plugin's `scripts/rainbow-bridge-mcp` over stdio. With the Rainbowbridge desktop app installed, **Connect an agent** can register the server for Claude Desktop or Cursor, or copy a JSON entry for clients that read `mcpServers`.
+- A local HTTP client can run the same executable with `--http 127.0.0.1:8765`. Connect to `http://127.0.0.1:8765/mcp` using the bearer token in the private file named at startup.
+- For a web client, mobile front end, remote worker or service using Streamable HTTP, configure your operator's HTTPS endpoint ending in `/mcp` and authorize the connection. Give each user a separate OAuth connection. Disconnecting permanently means revoking that connection. The operator supplies this endpoint separately from the Git marketplace address.
+
+Only the shared Mac needs screen access for viewing and Accessibility for input. In every client, request a session with the sharing code and purpose, wait for the owner's decision, perform the task, and close the session. The owner can pause or stop work on the shared Mac.

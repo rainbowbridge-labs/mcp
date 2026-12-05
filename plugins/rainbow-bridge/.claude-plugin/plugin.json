@@ -1,7 +1,7 @@
 {
   "name": "rainbow-bridge",
   "displayName": "Rainbowbridge",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Operate a Mac through Rainbowbridge, with its owner's permission: see and use its windows in the background, and know what to do when the owner pauses or stops you.",
   "author": {
     "name": "Rainbowbridge",

@@ -2,7 +2,11 @@
 # Git marketplace installs carry the controller runtime for Apple silicon.
 here=$(cd "$(dirname "$0")" && pwd -P) || exit 1
 runtime="$here/../runtime/macos-arm64"
-if [ -d "$runtime" ] && [ "$(uname -s)" = Darwin ] && [ "$(uname -m)" = arm64 ]; then
+if [ "$(uname -s)" != Darwin ]; then
+  echo "Rainbowbridge: this package runs on macOS. For a remote worker, configure your operator's HTTPS MCP endpoint." >&2
+  exit 1
+fi
+if [ -d "$runtime" ] && [ "$(uname -m)" = arm64 ]; then
   exec "$runtime/MacOS/rainbow-bridge-mcp" "$@"
 fi
 
