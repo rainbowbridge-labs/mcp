@@ -11,9 +11,7 @@ Use an MCP client on an Apple silicon Mac to operate another Mac with its owner'
 
 ## Share this Mac
 
-The Mac you want to operate needs the Rainbowbridge Host. The alpha currently runs on Macs with the test app already installed. The signed public Host installer is pending. You can install the MacBook plugin now from this marketplace.
-
-On a Mac with the Host installed, open Rainbowbridge, choose **Share this Mac** and follow the permission guide. Enable Screen Recording to share what is on screen and Accessibility for input. Give the six-digit code to the person helping you. Review their name, requested mode and purpose when the separate access request appears. You can pause or stop the session on this Mac.
+If someone sent you here for help, open the [Mac sharing guide](./SHARE.md). It covers Host availability, the six-digit code, and how to allow or end a visit. [한국어 안내](./SHARE.ko.md)
 
 ## Try a task on the Mac mini
 
@@ -69,3 +67,9 @@ const codex = new Codex({
 Set the variable to the absolute path to the installed plugin’s `scripts/rainbow-bridge-mcp` or the desktop app’s `Contents/MacOS/rainbow-bridge-mcp` on that runner. For an operating session, include `request_session`, the tools the task needs, and `close_session`. Tool selection leaves approval with the owner of the shared Mac.
 
 VS Code's built-in MCP settings use a `servers` object. Its CLI accepts a single server definition with `code --add-mcp`. Give it the name, stdio command and arguments on the machine running the extension host.
+
+## Support
+
+For installation or compatibility problems, include the plugin version, MCP client and operating system in a [marketplace issue](https://github.com/rainbowbridge-labs/mcp/issues). Keep sharing codes, tokens and screen contents private.
+
+Send security reports privately to the [Rainbowbridge maintainers](https://github.com/rainbowbridge-labs/mcp/security/advisories/new).
