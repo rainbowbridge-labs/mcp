@@ -1,0 +1,32 @@
+#!/bin/sh
+# Git marketplace installs carry the controller runtime for Apple silicon.
+here=$(cd "$(dirname "$0")" && pwd -P) || exit 1
+runtime="$here/../runtime/macos-arm64"
+if [ -d "$runtime" ] && [ "$(uname -s)" = Darwin ] && [ "$(uname -m)" = arm64 ]; then
+  exec "$runtime/MacOS/rainbow-bridge-mcp" "$@"
+fi
+
+# A development checkout or an installation on another Mac architecture
+# can still use the server that ships with its installed app.
+bundle="com.userainbowbridge.rainbow-bridge"
+server="Contents/MacOS/rainbow-bridge-mcp"
+
+# The application this script sits in, when it was installed from there.
+case "$here" in
+  *.app/Contents/*) inside="${here%%.app/Contents/*}.app" ;;
+  *) inside="" ;;
+esac
+
+for app in "${RAINBOW_BRIDGE_APP:-}" "$inside" "/Applications/Rainbowbridge.app" "$HOME/Applications/Rainbowbridge.app"; do
+  if [ -n "$app" ] && [ -x "$app/$server" ]; then
+    exec "$app/$server" "$@"
+  fi
+done
+
+found=$(mdfind "kMDItemCFBundleIdentifier == '$bundle'" 2>/dev/null | head -n 1)
+if [ -n "$found" ] && [ -x "$found/$server" ]; then
+  exec "$found/$server" "$@"
+fi
+
+echo "Rainbowbridge: this plugin includes a controller for Apple silicon Macs. On another supported Mac, install Rainbowbridge and start a new chat." >&2
+exit 1

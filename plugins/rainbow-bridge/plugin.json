@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "rainbow-bridge",
+  "version": "0.3.0",
+  "description": "Operate a Mac through Rainbowbridge, with its owner's permission: see and use its windows in the background, and know what to do when the owner pauses or stops you.",
+  "author": {
+    "name": "Rainbowbridge",
+    "url": "https://userainbowbridge.com"
+  },
+  "homepage": "https://userainbowbridge.com",
+  "license": "Apache-2.0",
+  "keywords": [
+    "remote-desktop",
+    "computer-use",
+    "macos",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Rainbowbridge",
+        "shortDescription": "Operate a Mac with permission",
+        "developerName": "Rainbowbridge",
+        "category": "Productivity"
+      }
+    }
+  }
+}

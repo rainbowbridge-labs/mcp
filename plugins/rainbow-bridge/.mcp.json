@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "rainbow-bridge": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/scripts/rainbow-bridge-mcp",
+      "args": []
+    }
+  }
+}
