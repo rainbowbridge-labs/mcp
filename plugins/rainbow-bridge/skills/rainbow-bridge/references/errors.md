@@ -9,7 +9,7 @@ A tool that cannot do what you asked answers with an error result: a code and a 
 | `session_paused` | The owner paused you | `wait_for_state` with `active`, or tell the user you are waiting |
 | `session_closed` | The session was refused, stopped, or ended | Stop. Tell the user. A new session asks the owner again |
 | `stale_request` | The request was outdated or sent twice | Read the window again, then send a new request |
-| `target_not_found` | The app, window, or element is gone; or, from `request_session`, the code does not work or the name is not in the list | `list_windows`, then read the window again. From `request_session`: tell the user the sentence it gave and ask for a new code |
+| `target_not_found` | The app, window, or element is gone; or, from `request_session`, the code does not work or the name is not in the list | `list_windows`, then read the window again. From `request_session`: report the lookup failure and ask for a fresh code; no owner decision was received |
 | `target_changed` | The window changed after you read it | Read it again, then act on the new reading |
 | `background_unavailable` | This cannot be done without the owner's pointer or focus | Try another way first; if there is none, `request_control_mode` with `agent_foreground` |
 | `foreground_approval_required` | The step needs the foreground and the owner has not allowed it | `request_control_mode` with `agent_foreground`, and tell the user why |

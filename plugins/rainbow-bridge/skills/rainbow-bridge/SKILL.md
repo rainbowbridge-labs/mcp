@@ -11,9 +11,10 @@ Rainbowbridge lets you see and operate a Mac's windows. A person owns that Mac a
 
 ## Start a session
 
-1. Call `request_session` before anything else when you know what you are about to do. The owner is asked; the call returns once they decide. If you skip it, the first tool that reads or acts asks in the same way.
-2. Say what the session is for in a few plain words when the server was started with a purpose, or in your first message to the user. The owner reads it in the question, as something you said.
-3. Name how you would work with `mode`, the least the task needs: `only_look` to read, `ask_first` to have the owner asked before you act in each application, `work_in_the_background` to act without their pointer and keyboard, `do_anything` only when the task needs their pointer, files, or programs throughout. Without it you ask for `ask_first`. The owner allows what you named or chooses another, and `get_session` says which. Password managers, Keychain, System Settings, and terminals are asked about every session, whatever you named. Ask for the foreground only when a step cannot be done otherwise (see below).
+1. For a remote computer in a graphical client offering `open_connection_card`, open the card with the task purpose, requested mode, and conversation locale (ko or en). Respond briefly without repeating the form. Let the user enter the code there. Never ask them to paste it in chat. Wait for a confirmed session before reading or acting. Describe the outcome in ordinary language; show diagnostic fields only on request.
+2. For a session without the card, call `request_session` before anything else when you know what you are about to do. If the request reaches the owner, the call waits for their decision. If you skip it, the first tool that reads or acts asks in the same way.
+3. Say what the session is for in a few plain words when the server was started with a purpose, or in your first message to the user. The owner reads it in the question, as something you said.
+4. Name how you would work with `mode`, the least the task needs: `only_look` to read, `ask_first` to have the owner asked before you act in each application, `work_in_the_background` to act without their pointer and keyboard, `do_anything` only when the task needs their pointer, files, or programs throughout. Without it you ask for `ask_first`. The owner allows what you named or chooses another, and `get_session` says which. Password managers, Keychain, System Settings, and terminals are asked about every session, whatever you named. Ask for the foreground only when a step cannot be done otherwise (see below).
 
 `list_computers` names this Mac and the other computers in its list. `get_session` says what you may do now and how long you have left.
 
@@ -25,7 +26,7 @@ Where you work through a shell and these tools are not connected, the same ones 
 
 When the user wants you to work on someone else's computer, its owner opens Rainbowbridge there and reads out a six-digit code. If that person has not got Rainbowbridge yet, give the user this address to send them: https://github.com/rainbowbridge-labs/mcp#share-this-mac. This public guide shows Host availability and how to share an installed Mac.
 
-1. Call `request_session` with that `code` and a `purpose` in a few plain words, for example `{"code": "482 915", "purpose": "Set up the printer"}`. The other owner is asked, and sees your name, which computer you come from, and the purpose.
+1. In a graphical client, use the connection card described above. For a caller using the session API directly, call `request_session` with that `code` and a `purpose` in a few plain words, for example `{"code": "482 915", "purpose": "Set up the printer"}`. When the request arrives, the other owner sees your name, which computer you come from, and the purpose.
 2. Once it returns the session, every tool operates that computer until you call `request_session` for another. Tell the user where you are working.
 3. If its owner chose Always allow, the computer stays in this Mac's list. The next time, use its `name` from `list_computers` instead of a code.
 4. A code works once and runs out in about ten minutes. If the tool says the code does not work, ask the user for a new one; do not guess digits.
@@ -57,7 +58,7 @@ Read again whenever a tool says `target_changed` or `stale_request`: the window 
 
 ## When the owner says no, pauses, or stops
 
-These are the owner's decisions, not errors to work around.
+On a failed remote request, report an owner rejection only when `host_reply` is `rejected`. For `unconfirmed`, explain `error_code` and `next`. Older servers omit this field: use their explicit message, never infer a decision from `status: refused` alone.
 
 - Refused or stopped (`permission_denied`, `session_closed`): stop. Tell the user, in the sentence the tool gave you, what happened and what the owner can do. Do not ask again in a loop.
 - Paused (`session_paused`): wait with `wait_for_state` for `active`, or tell the user you are waiting. Do not try other ways meanwhile.
