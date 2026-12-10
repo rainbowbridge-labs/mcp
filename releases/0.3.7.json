@@ -1,0 +1,90 @@
+{
+  "archive_sha256": "5a1c8ef2f9e0255af3cd6b49c23f39ef3846b20c046f36ad819b5e3955946d67",
+  "files": {
+    ".agents/plugins/marketplace.json": {
+      "mode": "100644",
+      "sha256": "7eb3d5bbcca796061c81c1be7e9e5716b338cf0340bb69212fab9ad61b5aa26a"
+    },
+    ".claude-plugin/marketplace.json": {
+      "mode": "100644",
+      "sha256": "887b5c68fc086849ddb847e62bcf5c2382a1bb17360f2fe3f83071a8f0ce12d2"
+    },
+    "LICENSE": {
+      "mode": "100644",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "README.md": {
+      "mode": "100644",
+      "sha256": "40adc5532055d0db2ce128db6c1209e920f0bd110b6556b709caebe04fe0ad0b"
+    },
+    "SHARE.ko.md": {
+      "mode": "100644",
+      "sha256": "6a8844fcecc13d6c67fc5b0178a1be5841d876432b8e53f45bb90ffee8da9223"
+    },
+    "SHARE.md": {
+      "mode": "100644",
+      "sha256": "d556f5ec8e39c7a9f42ea390c61576027aaab739008c4e778e6c68126f9b7307"
+    },
+    "plugins/rainbow-bridge/.claude-plugin/icon.png": {
+      "mode": "100644",
+      "sha256": "7c1392e45077b65cdd87770438506a5a78c32671efac9b76dc6afe366d9abc0a"
+    },
+    "plugins/rainbow-bridge/.claude-plugin/plugin.json": {
+      "mode": "100644",
+      "sha256": "069e5851c6237b532911f351229cf36d6ae3682c063021092fb93dca25265a52"
+    },
+    "plugins/rainbow-bridge/.mcp.json": {
+      "mode": "100644",
+      "sha256": "c2a0cd22797f823b4873c35746d511506d4ebf89c3d5ff935cf98d47f45bb4c7"
+    },
+    "plugins/rainbow-bridge/README.md": {
+      "mode": "100644",
+      "sha256": "40adc5532055d0db2ce128db6c1209e920f0bd110b6556b709caebe04fe0ad0b"
+    },
+    "plugins/rainbow-bridge/SHARE.ko.md": {
+      "mode": "100644",
+      "sha256": "6a8844fcecc13d6c67fc5b0178a1be5841d876432b8e53f45bb90ffee8da9223"
+    },
+    "plugins/rainbow-bridge/SHARE.md": {
+      "mode": "100644",
+      "sha256": "d556f5ec8e39c7a9f42ea390c61576027aaab739008c4e778e6c68126f9b7307"
+    },
+    "plugins/rainbow-bridge/THIRD-PARTY-NOTICES.txt": {
+      "mode": "100644",
+      "sha256": "285f02c9ee07d60a1fd999e5c048b83408b2e38266dafefc35be4a47aa62c1c3"
+    },
+    "plugins/rainbow-bridge/mcp.json": {
+      "mode": "100644",
+      "sha256": "d70fbb8b169b1df243961c5dc5060aaa85b90153bff7e7e6a0d8fbe0203314eb"
+    },
+    "plugins/rainbow-bridge/plugin.json": {
+      "mode": "100644",
+      "sha256": "8ab0d42b028ee9a48cc3551ddc388729b4b98048a7ca28bffe89326eac21ab70"
+    },
+    "plugins/rainbow-bridge/runtime/macos-arm64/Frameworks/libtailcat.dylib": {
+      "mode": "100755",
+      "sha256": "013278bdc24429974a404beb442bcb865de5303b712437069a87183ca94086d3"
+    },
+    "plugins/rainbow-bridge/runtime/macos-arm64/MacOS/rainbow-bridge-mcp": {
+      "mode": "100755",
+      "sha256": "b406d58c3c757ccb815977aff5a03290bc81b78c62187a9572bb2c62b2b9f13b"
+    },
+    "plugins/rainbow-bridge/scripts/rainbow-bridge-mcp": {
+      "mode": "100755",
+      "sha256": "dc7a5c1953125b4909255c5c4d281b5980f167ee9c6b4031d75f4b88f10f2e05"
+    },
+    "plugins/rainbow-bridge/skills/rainbow-bridge/SKILL.md": {
+      "mode": "100644",
+      "sha256": "7a7f67645ab504af5b5444eaeec9fbfa967db047da0793ed8cc49c765865c4b9"
+    },
+    "plugins/rainbow-bridge/skills/rainbow-bridge/references/errors.md": {
+      "mode": "100644",
+      "sha256": "3649eb05486f86da975d8439d6ee798830077a39a8dffd6a632568768407edfc"
+    },
+    "plugins/rainbow-bridge/skills/rainbow-bridge/references/tools.md": {
+      "mode": "100644",
+      "sha256": "af0f6a8a9d49deffc474a87cfea1c8b77a4f21e0946b7664b0996f1a8c49de20"
+    }
+  },
+  "version": "0.3.7"
+}

@@ -15,7 +15,7 @@ If someone sent you here for help, open the [Mac sharing guide](./SHARE.md). It 
 
 ## Try a task on the Mac mini
 
-Open Rainbowbridge on the Mac mini, enable Accessibility and Screen Recording when requested, and choose **Share this Mac**. In the MacBook chat, give the plugin the six-digit code and ask it to calculate 17 × 23 in Calculator on that Mac, read the displayed result, then close the session. In the Mac mini's approval window, check the requester and purpose and choose **Allow**. The owner can stop the session at any time.
+Open Rainbowbridge on the Mac mini, enable Accessibility and Screen Recording when requested, and choose **Share this Mac**. In a local MacBook Codex Desktop chat, ask Rainbowbridge to calculate 17 × 23 in Calculator on the other Mac. Enter the six digits in the connection card and select **Request access**. After the task, ask Codex to read the result and close the session. In the Mac mini's approval window, check the requester and purpose and choose **Allow**. The owner can stop the session at any time.
 
 ## Codex CLI
 
